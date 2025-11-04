@@ -90,6 +90,13 @@ const monasteriesData: { [key: string]: any } = {
   },
 };
 
+// Generate static params for all monastery IDs
+export async function generateStaticParams() {
+  return Object.keys(monasteriesData).map((id) => ({
+    id: id,
+  }));
+}
+
 export default function MonasteryDetailPage({ params }: { params: { id: string } }) {
   const monastery = monasteriesData[params.id];
 

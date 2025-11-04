@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { AiFactChecker } from '@/components/ai-fact-checker';
+// import { AiFactChecker } from '@/components/ai-fact-checker';
 import Link from 'next/link';
 import { MountainSnow } from 'lucide-react';
 
@@ -32,8 +32,8 @@ export default function AddMonasteryPage() {
 
   const [submittedData, setSubmittedData] = useState<MonasteryFormData | null>(null);
 
-  const monasteryName = watch('name');
-  const historicalData = watch('history');
+  // const monasteryName = watch('name');
+  // const historicalData = watch('history');
 
   const onSubmit: SubmitHandler<MonasteryFormData> = (data) => {
     console.log('Form data submitted:', data);
@@ -105,7 +105,7 @@ export default function AddMonasteryPage() {
                   {errors.history && <p className="text-destructive text-sm">{errors.history.message}</p>}
                 </div>
 
-                <AiFactChecker monasteryName={monasteryName} historicalData={historicalData} />
+                {/* <AiFactChecker monasteryName={monasteryName} historicalData={historicalData} /> */}
                 
                 <Button type="submit" size="lg" className="w-full">Submit Monastery</Button>
               </form>
