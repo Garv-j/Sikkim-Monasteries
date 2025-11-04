@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'PT Sans', sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 158 33% 91%; /* #E0EEE8 */
+    --foreground: 224 71.4% 4.1%;
+
+    --card: 158 33% 91%;
+    --card-foreground: 224 71.4% 4.1%;
+
+    --popover: 158 33% 91%;
+    --popover-foreground: 224 71.4% 4.1%;
+
+    --primary: 353 61% 39%; /* #A32638 */
+    --primary-foreground: 355.7 100% 97.3%;
+
+    --secondary: 158 20% 85%;
+    --secondary-foreground: 224 71.4% 4.1%;
+
+    --muted: 158 20% 85%;
+    --muted-foreground: 225.9 38.3% 45.1%;
+
+    --accent: 35 100% 64%; /* #FFB347 */
+    --accent-foreground: 224 71.4% 4.1%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 355.7 100% 97.3%;
+
+    --border: 353 61% 79%;
+    --input: 158 20% 85%;
+    --ring: 353 61% 39%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 353 70% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 35 100% 64%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 353 70% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom glowing text effect */
+.text-glow {
+  text-shadow: 0 0 8px hsl(var(--accent)), 0 0 20px hsl(var(--accent) / 0.7);
+}
+
+/* Custom button glow effect */
+.button-glow {
+  box-shadow: 0 0 10px hsl(var(--accent) / 0.5), 0 0 20px hsl(var(--accent) / 0.3);
+  transition: box-shadow 0.3s ease-in-out;
+}
+.button-glow:hover {
+  box-shadow: 0 0 20px hsl(var(--accent) / 0.7), 0 0 40px hsl(var(--accent) / 0.5);
+}
+
+.symbol {
+  position: absolute;
+  animation: float 20s infinite linear;
+  pointer-events: none;
+  bottom: -10rem;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  25% { opacity: 1; }
+  50% { transform: translateY(-100vh) rotate(180deg); }
+  75% { opacity: 1; }
+  100% { transform: translateY(0) rotate(360deg); opacity: 0; }
+}
